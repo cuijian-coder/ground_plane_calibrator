@@ -1,0 +1,18 @@
+# Input point cloud topic from Orbbec Gemini camera
+point_cloud_topic: /camera/depth_registered/points
+
+# Duration to accumulate point clouds before fitting the plane (seconds)
+collect_duration: 7.5
+
+# Publication rate after calibration is complete (Hz)
+publish_rate: 1.0
+
+# RANSAC parameters for plane fitting
+ransac_distance_threshold: 0.03
+ransac_max_iterations: 100
+max_plane_angle_deg: 20.0
+min_candidate_points: 3
+min_inlier_ratio: 0.30
+
+# Use every N-th frame during collection (1 = every frame)
+frame_sampling: 1

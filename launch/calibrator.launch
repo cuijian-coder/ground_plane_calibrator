@@ -1,0 +1,19 @@
+<launch>
+  <!-- Ground plane calibrator: auto-collect point clouds and publish A/B/C/D -->
+
+  <arg name="point_cloud_topic" default="/camera/depth_registered/points"/>
+  <arg name="output_ns" default="ground_plane_calibrator"/>
+  <arg name="config_file"
+       default="$(find ground_plane_calibrator)/config/calibrator.yaml"/>
+  <arg name="ground_segmentation_config_file"
+       default="$(find ground_plane_calibrator)/config/ground_segmentation.yaml"/>
+
+  <group ns="$(arg output_ns)">
+    <node name="ground_plane_calibrator" pkg="ground_plane_calibrator"
+          type="ground_plane_calibrator_node" output="screen">
+      <param name="point_cloud_topic" value="$(arg point_cloud_topic)"/>
+      <rosparam file="$(arg config_file)" command="load"/>
+      <rosparam ns="ground_segmentation" file="$(arg ground_segmentation_config_file)" command="load"/>
+    </node>
+  </group>
+</launch>
